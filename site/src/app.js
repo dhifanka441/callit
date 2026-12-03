@@ -1,5 +1,5 @@
 /**
- * Call It — Polymarket-style prediction markets on Solana (devnet),
+ * Call It — prediction markets on Solana (devnet),
  * built on the Predict pm-AMM. Fully client-side: the @pm-amm/sdk runs in
  * the browser (verified by probe), reads are keyless via the public devnet
  * RPC, and trades are signed by the visitor's own wallet (extension or an

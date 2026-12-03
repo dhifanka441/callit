@@ -1,6 +1,6 @@
 # Call It (working name)
 
-A Polymarket-style prediction market on Solana, built on the Predict
+A prediction market on Solana, built on the Predict
 **pm-AMM** program — markets list, YES/NO prices shown as probabilities,
 buy/sell outcome tokens, market pages with price history, create → trade →
 resolve → claim, end to end.
@@ -139,7 +139,7 @@ create tx per market — no duplicates from the retries).
 `site/` is a fully client-side app (no server, no custody, no API keys),
 styled after Kaka's reference in Call It's own identity: paper background,
 deep-green featured panel for the single biggest market on top, a
-Polymarket-style grid below, plus market pages, a trade panel, create /
+grid of market cards below, plus market pages, a trade panel, create /
 resolve / claim surfaces, **My predictions** (positions) and a
 **History** view.
 
