@@ -1,0 +1,24 @@
+{
+  "name": "callit-engine",
+  "version": "1.0.0",
+  "description": "Call It — devnet market operations on the Predict pm-AMM (Phase 1 proof scripts)",
+  "main": "index.js",
+  "scripts": {
+    "balances": "node scripts/balances.cjs",
+    "list": "node scripts/list-markets.cjs",
+    "create": "node scripts/create-markets.cjs",
+    "swap-test": "node scripts/swap-test.cjs",
+    "state": "node scripts/market-state.cjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@anchor-lang/core": "^1.2.2",
+    "@pm-amm/sdk": "^0.2.0",
+    "@solana/spl-token": "^0.4.15",
+    "@solana/web3.js": "^1.99.0",
+    "tsx": "^4.23.15"
+  },
+  "private": true
+}

@@ -1,0 +1,11 @@
+# Secrets / keys — NEVER commit
+.keys/
+.env
+
+# Deps & build output
+node_modules/
+dist/
+
+# Logs & scratch
+*.log
+engine/results/*.tmp.json

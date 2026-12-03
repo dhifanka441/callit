@@ -1,0 +1,41 @@
+{
+  "authority": "GwB3uYC2vjqb8WcnUgWHJDkt1BFtofxDmVTEDaz9acaE",
+  "createSig": "5KAt2XVdbUTHokmbTWcvrN95AiJ3W98ff4ZR4GJ5CVLwmTJ2Z7fYGsYQTgWyVmPUzWSkFTSXcmarz8GMy8ddcRjo",
+  "endIso": "2026-12-03T20:45:16.000Z",
+  "final": {
+    "note": "State read back via client.fetchMarket + token balances after the resume script's resolve landed (finalized, err null). A duplicate resolve attempt failed with program error 6000 (already resolved) — expected and harmless.",
+    "probeMusdc": 970,
+    "probeNo": 12.968416,
+    "probeYes": 42.749778,
+    "resolved": true,
+    "verifiedAt": "2026-12-03T20:47:50.000Z",
+    "winner": "yes",
+    "winningSide": 1
+  },
+  "marketPda": "7uPgR4svF2pg5JAiuesfXghUk6ehp53cMUJa7V93wrYc",
+  "name": "Call It verification market — resolves YES",
+  "probeBuys": "25 mUSDC -> YES and 5 mUSDC -> NO via SDK swaps from the probe wallet; verified by token balances (probe spent exactly 30 mUSDC: 1000 -> 970)",
+  "probeFunding": {
+    "musdcBefore": 1000,
+    "solAmount": 0.05,
+    "solTransferSig": "vK72xErqtsRfzbPgHBPPf7799ovJQ2xZoH8VSqTbuyNL99NdJqM3r5rCpgY6eLmEAnDdyChuDbRhrCD1tCCQo8F"
+  },
+  "probeWallet": "EcxwEQvGAazcHGvAArhZqH6t45LTyteZ7T84m6nziatS",
+  "resolveSig": "2eZNhKsd5byUcUxss6Kz2NFrd844jxocFRoH2qRZNTTsMMn44Pj1iAoNc6NTFKny5vy9Rpu3WgPCNQarXk8RrZ6X",
+  "browserClaim": {
+    "exercisedAt": "2026-12-03T20:48:53.000Z",
+    "via": "Finished predictions view in headless Chromium, demo wallet = probe keypair",
+    "claimTx": "3HQY2nYo1BgszSBj81RzbJrvRNpJnDTcEko3ndNoVvUsyuto2Wf2B7rsfoqS3XUCdeErt1jBZMnkhevfmLVCGtCR",
+    "before": {
+      "yes": 42.749778,
+      "no": 12.968416,
+      "musdc": 970
+    },
+    "after": {
+      "yes": 0,
+      "no": 0,
+      "musdc": 1012.749778
+    },
+    "note": "mUSDC increased by exactly 42.749778 ($1 x winning YES shares). The claim also zeroed the losing NO balance. After claiming, the market moved from Finished to the Already claimed list in the UI."
+  }
+}

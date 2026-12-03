@@ -1,0 +1,88 @@
+{
+  "createdAt": "2026-12-03T20:29:06.171Z",
+  "operator": "GwB3uYC2vjqb8WcnUgWHJDkt1BFtofxDmVTEDaz9acaE",
+  "markets": [
+    {
+      "key": "sol-above-70",
+      "name": "Will SOL close above $70 on Dec 8?",
+      "marketId": "166177390870482",
+      "marketPda": "F21dLrmCDvVvNHA4v5uq82wAoBzKZqzK6bZoTGNu1L7B",
+      "createTx": "gFqofKNcDjmuhGbMweSoMMemvhSZsuBr65tDqYFfP1yRCxacZR7SoLb8CF3oXetMTSJedMC6oKFiyvACQcXNxXr",
+      "authority": "GwB3uYC2vjqb8WcnUgWHJDkt1BFtofxDmVTEDaz9acaE",
+      "endTs": 1796745600,
+      "endIso": "2026-12-08T16:00:00.000Z",
+      "initialPriceBps": 3600,
+      "depositUsdc": 200,
+      "yesPriceAfterCreate": 0.36000000000001137,
+      "reserveYes": 199888755.7315551,
+      "reserveNo": 81167646.7540266,
+      "lEff": 331198606.97141683,
+      "operatorYesBalance": 26.1405,
+      "operatorNoBalance": 15.826719
+    },
+    {
+      "key": "sol-above-60",
+      "name": "Will SOL close above $60 on Dec 8?",
+      "marketId": "23249037280256",
+      "marketPda": "8r8bQfBaARxx3nH5LHyFRrU7pHeqMGU63R2cXtcFjTCi",
+      "createTx": "5Yu9EiiGShPN1hEhZtvoXZHSvpGGqbE1t3XjiSNh13ZDz5cqhVerirCXc4eHQSSD4jWwSAT9oqyEQBJ16iEL7mbc",
+      "authority": "GwB3uYC2vjqb8WcnUgWHJDkt1BFtofxDmVTEDaz9acaE",
+      "endTs": 1796745600,
+      "endIso": "2026-12-08T16:00:00.000Z",
+      "initialPriceBps": 7200,
+      "depositUsdc": 200,
+      "yesPriceAfterCreate": 0.7199999999999889,
+      "reserveYes": 45843921.63229016,
+      "reserveNo": 199912286.54720697,
+      "lEff": 264340126.01414835,
+      "operatorYesBalance": 13.452665,
+      "operatorNoBalance": 34.394935
+    }
+  ],
+  "swaps": [
+    {
+      "market": "sol-above-70",
+      "marketPda": "F21dLrmCDvVvNHA4v5uq82wAoBzKZqzK6bZoTGNu1L7B",
+      "direction": "usdcToYes",
+      "amountInMicro": 10000000,
+      "quotedOutMicro": 26140518,
+      "minOutMicro": 25879112,
+      "tx": "51fUbXTF5xfdc5YADCheu6YQE6AYjwe9kLAjLrpX2os4EtuPyGaJZV7EAa6keRsnFgahddmUHchaUSmJCNWuzFY4",
+      "yesPriceBefore": 0.36000000000001137,
+      "yesPriceAfter": 0.3899194496123456
+    },
+    {
+      "market": "sol-above-70",
+      "marketPda": "F21dLrmCDvVvNHA4v5uq82wAoBzKZqzK6bZoTGNu1L7B",
+      "direction": "usdcToNo",
+      "amountInMicro": 10000000,
+      "quotedOutMicro": 15826741,
+      "minOutMicro": 15668473,
+      "tx": "uDA5XpnRJMracDjggNyQYQ2cjqCFq4NykMM1t79vbfRKe2K9bUymf7Tm1ruAJUkJWBdSKny6gWnvmjYmxS7pr1B",
+      "yesPriceBefore": 0.3899194496123456,
+      "yesPriceAfter": 0.3717134160222535
+    },
+    {
+      "market": "sol-above-60",
+      "marketPda": "8r8bQfBaARxx3nH5LHyFRrU7pHeqMGU63R2cXtcFjTCi",
+      "direction": "usdcToYes",
+      "amountInMicro": 10000000,
+      "quotedOutMicro": 13452652,
+      "minOutMicro": 13318125,
+      "tx": "4SGj6HVjVoo87dHg8ig16PbRRc1g9oXBHuHrDx7qQ2a6zSD6RczTuaPiKMiyW4iR21zCk5DzozdXhPAPyk89wBt4",
+      "yesPriceBefore": 0.7199999999999889,
+      "yesPriceAfter": 0.7368743355122218
+    },
+    {
+      "market": "sol-above-60",
+      "marketPda": "8r8bQfBaARxx3nH5LHyFRrU7pHeqMGU63R2cXtcFjTCi",
+      "direction": "usdcToNo",
+      "amountInMicro": 10000000,
+      "quotedOutMicro": 34394907,
+      "minOutMicro": 34050957,
+      "tx": "2eAwHJAUR7uTfN8fS8XFvqQ5FXRoddoLQTDYzskidDuqFBNRMNj4ifp6G1DwRbNk4wrc8FaK8r6DuRqax1mbZqUE",
+      "yesPriceBefore": 0.7368743355122218,
+      "yesPriceAfter": 0.6927296880603192
+    }
+  ]
+}
