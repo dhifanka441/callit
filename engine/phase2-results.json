@@ -1,0 +1,87 @@
+{
+  "createdAt": "2026-12-04T01:16:05.391Z",
+  "operator": "GwB3uYC2vjqb8WcnUgWHJDkt1BFtofxDmVTEDaz9acaE",
+  "markets": [
+    {
+      "key": "btc-above-55000",
+      "name": "Will BTC close above $55,000 on Dec 8?",
+      "marketId": "123233584124321",
+      "marketPda": "5t1nYnhMxAAQAd9Z1eyzXz1E1s3QHamZNS2PydGHaTQL",
+      "createTx": "2StSYhGUiAZkkiW67Hnimr8Erbrucafn2tLtquE1NnDV7wFKxcLchtUXuGEdER2d89SboScstrzzghgAcaoj5nqE",
+      "authority": "GwB3uYC2vjqb8WcnUgWHJDkt1BFtofxDmVTEDaz9acaE",
+      "endTs": 1796745600,
+      "endIso": "2026-12-08T16:00:00.000Z",
+      "initialPriceBps": 3500,
+      "depositUsdc": 200,
+      "yesPriceAfterCreate": 0.35000000000000153,
+      "reserveYes": 199983951.2116577,
+      "reserveNo": 75868588.86307241,
+      "lEff": 322109322.89866257,
+      "recoveredAfterConfirmTimeout": true
+    },
+    {
+      "key": "eth-above-1700",
+      "name": "Will ETH close above $1,700 on Dec 8?",
+      "marketId": "80671763962821",
+      "marketPda": "98cKpwzxw9kqAbaSJNWMSBGQkp6p8VcNJC8avahkTotF",
+      "createTx": "4wNRbufpy6sLw4pCHke1TeLczrtCEx4dwndCa5SfBHyBqbZzPCgV1EBNopQ4kVZWSvBXZdptyBihKoyKUHDhdzT5",
+      "authority": "GwB3uYC2vjqb8WcnUgWHJDkt1BFtofxDmVTEDaz9acaE",
+      "endTs": 1796745600,
+      "endIso": "2026-12-08T16:00:00.000Z",
+      "initialPriceBps": 3000,
+      "depositUsdc": 200,
+      "yesPriceAfterCreate": 0.30000000000000404,
+      "reserveYes": 199988462.11245218,
+      "reserveNo": 53264885.665045574,
+      "lEff": 279792991.0666323,
+      "recoveredAfterConfirmTimeout": true
+    },
+    {
+      "key": "nfp-90k",
+      "name": "Will US NFP on Dec 4 show +90,000 or more jobs added?",
+      "marketId": "58859560415476",
+      "marketPda": "3KJwS3n6YsbUr75NQC8A2ACz7zayZBGK9JzZ24DBaSwx",
+      "createTx": "btN75Ku6QKrrd5w5mzinwjojtDrP7iJcpGam3eBEHSib33ixRtRChKVScTtomCJTK4u7giSL6GHXDkLGzojT2b5",
+      "authority": "GwB3uYC2vjqb8WcnUgWHJDkt1BFtofxDmVTEDaz9acaE",
+      "endTs": 1796396400,
+      "endIso": "2026-12-04T15:00:00.000Z",
+      "initialPriceBps": 5500,
+      "depositUsdc": 200,
+      "yesPriceAfterCreate": 0.5499999999999905,
+      "reserveYes": 145898393.30806944,
+      "reserveNo": 199939303.8133575,
+      "lEff": 430052306.6279203,
+      "recoveredAfterConfirmTimeout": true
+    },
+    {
+      "key": "canada-unemp-68",
+      "name": "Will Canada's unemployment rate hit 6.8% or higher Dec 4?",
+      "marketId": "132795850900487",
+      "marketPda": "FsgDsZWJKw3gY1pWUAoq1jbE6FsTuW84KSz3TcVPevpf",
+      "createTx": "5iX9WgqV3dyjdZRLLY3Ta8rtjzk9bEQAUE4WiiH27pa7wC9P6Dts3pBzLaPKkQDEpHw1k1McKBoGJu4YgFeWWnnG",
+      "authority": "GwB3uYC2vjqb8WcnUgWHJDkt1BFtofxDmVTEDaz9acaE",
+      "endTs": 1796396431,
+      "endIso": "2026-12-04T15:00:31.000Z",
+      "initialPriceBps": 2500,
+      "depositUsdc": 200,
+      "yesPriceAfterCreate": 0.2500000000000068,
+      "reserveYes": 199937280.28980088,
+      "reserveNo": 36206783.23620373,
+      "lEff": 242747273.5169912,
+      "recoveredAfterConfirmTimeout": true
+    }
+  ],
+  "swaps": [
+    {
+      "market": "btc-above-55000",
+      "marketPda": "5t1nYnhMxAAQAd9Z1eyzXz1E1s3QHamZNS2PydGHaTQL",
+      "direction": "usdcToYes",
+      "amountInMicro": 10000000,
+      "quotedOutMicro": 26806725,
+      "minOutMicro": 26538657,
+      "tx": "3co77YUUESrx7fvK4NodMUVZU5o7TypirMCr5ddpY7tVEebeaTdQZizP1Yayk8t3ZiCTSurfuUuruhZDQd3Aha91",
+      "yesPriceBefore": 0.35000000000000153,
+      "yesPriceAfter": 0.3813092439890211
+    }
+  ]
+}

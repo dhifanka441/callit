@@ -122,6 +122,52 @@ send via HTTP `getSignatureStatuses` polling instead; on-chain state was
 verified after each step (`getSignaturesForAddress` shows exactly one
 create tx per market — no duplicates from the retries).
 
+### Market expansion — four more markets ✅ (2026-12-04)
+
+Four more operator-created markets, seeded 200 mUSDC each, added so the
+home grid covers crypto prices and today's macro prints. Strikes/initial
+prices set from CoinGecko spot on 2026-12-04 ~01:12 UTC (BTC **$53,517**,
+ETH **$1,619.15**). Full machine-readable record:
+`engine/phase2-results.json`.
+
+| Market | Question (on-chain name) | Seed YES | Ends |
+|---|---|---|---|
+| C | Will BTC close above **$55,000** on Dec 8? | 35% | 8 Dec 2026, 16:00 UTC |
+| D | Will ETH close above **$1,700** on Dec 8? | 30% | 8 Dec 2026, 16:00 UTC |
+| E | Will US NFP on Dec 4 show **+90,000** or more jobs added? | 55% | 4 Dec 2026, 15:00 UTC |
+| F | Will Canada's unemployment rate hit **6.8%** or higher Dec 4? | 25% | 4 Dec 2026, 15:00 UTC |
+
+On-chain names for E and F are shortened: the program caps market names
+at 64 bytes. E/F resolve from the official prints (BLS Employment
+Situation / Statistics Canada LFS, both 4 Dec 13:30 UTC); C/D resolve
+like A/B, from the CoinGecko close at end time.
+
+- **C** — PDA `5t1nYnhMxAAQAd9Z1eyzXz1E1s3QHamZNS2PydGHaTQL`
+  (id `123233584124321`), create+seed tx
+  `2StSYhGUiAZkkiW67Hnimr8Erbrucafn2tLtquE1NnDV7wFKxcLchtUXuGEdER2d89SboScstrzzghgAcaoj5nqE`,
+  YES after create **0.3500**. Test swap: 10 mUSDC → YES, price
+  0.3500 → 0.3813, tx
+  `3co77YUUESrx7fvK4NodMUVZU5o7TypirMCr5ddpY7tVEebeaTdQZizP1Yayk8t3ZiCTSurfuUuruhZDQd3Aha91`.
+- **D** — PDA `98cKpwzxw9kqAbaSJNWMSBGQkp6p8VcNJC8avahkTotF`
+  (id `80671763962821`), create+seed tx
+  `4wNRbufpy6sLw4pCHke1TeLczrtCEx4dwndCa5SfBHyBqbZzPCgV1EBNopQ4kVZWSvBXZdptyBihKoyKUHDhdzT5`,
+  YES after create **0.3000**.
+- **E** — PDA `3KJwS3n6YsbUr75NQC8A2ACz7zayZBGK9JzZ24DBaSwx`
+  (id `58859560415476`), create+seed tx
+  `btN75Ku6QKrrd5w5mzinwjojtDrP7iJcpGam3eBEHSib33ixRtRChKVScTtomCJTK4u7giSL6GHXDkLGzojT2b5`,
+  YES after create **0.5500**.
+- **F** — PDA `FsgDsZWJKw3gY1pWUAoq1jbE6FsTuW84KSz3TcVPevpf`
+  (id `132795850900487`), create+seed tx
+  `5iX9WgqV3dyjdZRLLY3Ta8rtjzk9bEQAUE4WiiH27pa7wC9P6Dts3pBzLaPKkQDEpHw1k1McKBoGJu4YgFeWWnnG`,
+  YES after create **0.2500**.
+
+All four creations hit the same websocket-confirm timeout described
+below and were recovered/verified via HTTP status polling — exactly one
+create tx per market, no duplicates. The operator first claimed
+1,000 mUSDC from the pm-AMM faucet (tx
+`61SFV9eY3a9cd879y2MW64nM9HwepVHStdgbwnpLEjq5Cg8AdHPtXj36VKCaGtsZxUAGgVkvBxPMSvx6R8bMNs38`)
+to cover the 800 mUSDC of new seed.
+
 ### Resolve + claim (Phase 2 surface, verified by inspection)
 
 - `client.send.resolveMarket(market, "yes" | "no")` — **authority-only**,
