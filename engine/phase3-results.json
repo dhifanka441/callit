@@ -1,0 +1,79 @@
+{
+  "createdAt": "2026-12-04T16:23:57.644Z",
+  "operator": "GwB3uYC2vjqb8WcnUgWHJDkt1BFtofxDmVTEDaz9acaE",
+  "markets": [
+    {
+      "key": "fomc-hike-dec9",
+      "name": "Will the Fed raise rates at the Dec 9 FOMC meeting?",
+      "marketId": "25068229388965",
+      "marketPda": "2Dt96jN8eKR3p8RQgoCTygNAaAfQ42vSng7yQ5T17BbV",
+      "createTx": "2C4nkmocBb6eoCLh9k6QXXKUcxaeSZnDN1r25yK7z1FpopwCEy3pKpzKoNTrMUBWzfaepPP3wR1V1ptBwWNJ7KPj",
+      "authority": "GwB3uYC2vjqb8WcnUgWHJDkt1BFtofxDmVTEDaz9acaE",
+      "endTs": 1796842800,
+      "endIso": "2026-12-09T19:00:00.000Z",
+      "initialPriceBps": 8800,
+      "depositUsdc": 200,
+      "yesPriceAfterCreate": 0.8800000000002918,
+      "reserveYes": 9568648.807010924,
+      "reserveNo": 199993202.7275169,
+      "lEff": 162065229.6451012,
+      "recoveredAfterConfirmTimeout": true,
+      "resolutionSource": "FOMC statement, federalreserve.gov (Dec 9, 2026, 14:00 ET)",
+      "resolutionCriterion": "YES if the statement raises the federal funds target range above the current 3.75-4.00%; NO if the range is held or lowered.",
+      "designNote": "CME FedWatch (Dec 3-4, 2026) priced ~94% a 25bp hike and ~6% a larger hike, 0% hold/cut, so the meaningful binary was hike vs no-hike; seeded 88% YES."
+    },
+    {
+      "key": "cpi-nov-38",
+      "name": "Will US CPI be 3.8% or higher year over year in Nov?",
+      "marketId": "134155124881555",
+      "marketPda": "GDYFqE43EoypZToEvGWpm4atcLLqnaCPzqFVcDdhyQWS",
+      "createTx": "4gUcAwMYmawfRoBH21nW85TSpoWV7eUtYckQ6EHKR6KbzhNoyh6hjA3Enum5TohXkyL6ZsuuVknnbs58CEwKytiv",
+      "authority": "GwB3uYC2vjqb8WcnUgWHJDkt1BFtofxDmVTEDaz9acaE",
+      "endTs": 1796909432,
+      "endIso": "2026-12-10T13:30:32.000Z",
+      "initialPriceBps": 4500,
+      "depositUsdc": 200,
+      "yesPriceAfterCreate": 0.4500000000000121,
+      "reserveYes": 199993897.0881714,
+      "reserveNo": 145938230.75338104,
+      "lEff": 430169732.0831107,
+      "recoveredAfterConfirmTimeout": true,
+      "resolutionSource": "BLS Consumer Price Index release for November 2026 (Dec 10, 2026, 08:30 ET)",
+      "resolutionCriterion": "YES if the 12-month percent change in the CPI-U all-items index for November 2026 is 3.8% or higher; NO otherwise.",
+      "designNote": "November YoY consensus clustered at 3.7-3.8% (Street 3.8%, Cleveland Fed nowcast 3.73%, Nowflation 3.72%); line set at consensus, seeded 45% YES."
+    },
+    {
+      "key": "f1-antonelli-abudhabi",
+      "name": "Will Kimi Antonelli win the Abu Dhabi Grand Prix?",
+      "marketId": "154466301014147",
+      "marketPda": "EE8wGiwLNjZzKjSBsEpMSYTV7QthzuYmLWjfJV1FFtXf",
+      "createTx": "4ZKV9G3XSNmYZb7x1r9ArYWqBErAb5AcGT1mmxtV8pGwy9URiJoP9KnNNQTv5NZJBk11NtTKuXjoZCJURa8bqnir",
+      "authority": "GwB3uYC2vjqb8WcnUgWHJDkt1BFtofxDmVTEDaz9acaE",
+      "endTs": 1796572864,
+      "endIso": "2026-12-06T16:01:04.000Z",
+      "initialPriceBps": 4000,
+      "depositUsdc": 200,
+      "yesPriceAfterCreate": 0.4000000000000109,
+      "reserveYes": 199982492.43523952,
+      "reserveNo": 105870980.23878995,
+      "lEff": 371472405.9227666,
+      "recoveredAfterConfirmTimeout": true,
+      "resolutionSource": "Official Formula 1 race results, Abu Dhabi Grand Prix, Dec 6, 2026 (formula1.com)",
+      "resolutionCriterion": "YES if Kimi Antonelli is the classified race winner; NO otherwise.",
+      "designNote": "The 2026 drivers' title was already decided before the finale (Antonelli 427 pts vs Verstappen 316, max 25 remaining), so the market is on the race win; Antonelli won 10 of 23 rounds including the last race in Qatar; seeded 40% YES."
+    }
+  ],
+  "swaps": [
+    {
+      "market": "fomc-hike-dec9",
+      "marketPda": "2Dt96jN8eKR3p8RQgoCTygNAaAfQ42vSng7yQ5T17BbV",
+      "direction": "usdcToYes",
+      "amountInMicro": 10000000,
+      "quotedOutMicro": 11052952,
+      "minOutMicro": 10942422,
+      "tx": "5u3eL7dNFeKPuZFwFrYsEJkWugKTaB2yWQD2SK1KZJKyS54XYZUc3Kmk3pib7oFxiXSFwsU3Q9EtbczRxiRe8oLP",
+      "yesPriceBefore": 0.8800000000002917,
+      "yesPriceAfter": 0.8931020787245221
+    }
+  ]
+}

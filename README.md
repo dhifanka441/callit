@@ -168,6 +168,57 @@ create tx per market, no duplicates. The operator first claimed
 `61SFV9eY3a9cd879y2MW64nM9HwepVHStdgbwnpLEjq5Cg8AdHPtXj36VKCaGtsZxUAGgVkvBxPMSvx6R8bMNs38`)
 to cover the 800 mUSDC of new seed.
 
+### Event markets — FOMC, CPI, F1 ✅ (2026-12-04)
+
+Three more operator-created markets, seeded 200 mUSDC each, on the
+macro/sport events of the coming week. Full machine-readable record:
+`engine/phase3-results.json`.
+
+| Market | Question (on-chain name) | Seed YES | Ends |
+|---|---|---|---|
+| G | Will **Kimi Antonelli** win the Abu Dhabi Grand Prix? | 40% | 6 Dec 2026, 16:00 UTC |
+| H | Will the **Fed raise rates** at the Dec 9 FOMC meeting? | 88% | 9 Dec 2026, 19:00 UTC |
+| I | Will US **CPI** be **3.8%** or higher year over year in Nov? | 45% | 10 Dec 2026, 13:30 UTC |
+
+Design notes (researched 2026-12-04):
+
+- **G** — the 2026 drivers' title was already decided before the finale
+  (Antonelli 427 pts vs Verstappen 316, with max 25 left), so the market
+  is on the Abu Dhabi race win. Antonelli won 10 of 23 rounds, including
+  the last race in Qatar. Resolves from the official Formula 1 race
+  results (Dec 6, race start 13:00 UTC).
+- **H** — the current target range is 3.75–4.00%, and CME FedWatch
+  (Dec 3–4) priced ~94% a 25bp **hike** and ~6% a larger hike, with 0%
+  on hold/cut — so the live binary is hike vs no-hike, not cut vs hold.
+  Resolves from the FOMC statement (federalreserve.gov, Dec 9, 14:00 ET):
+  YES if the target range is raised above 3.75–4.00%.
+- **I** — November YoY consensus clustered at 3.7–3.8% (Street 3.8%,
+  Cleveland Fed nowcast 3.73%, Nowflation 3.72%), so the line sits at the
+  consensus. Resolves from the BLS CPI release (Dec 10, 08:30 ET): YES
+  if the 12-month CPI-U change for November 2026 is 3.8% or higher.
+
+- **G** — PDA `EE8wGiwLNjZzKjSBsEpMSYTV7QthzuYmLWjfJV1FFtXf`
+  (id `154466301014147`), create+seed tx
+  `4ZKV9G3XSNmYZb7x1r9ArYWqBErAb5AcGT1mmxtV8pGwy9URiJoP9KnNNQTv5NZJBk11NtTKuXjoZCJURa8bqnir`,
+  YES after create **0.4000**.
+- **H** — PDA `2Dt96jN8eKR3p8RQgoCTygNAaAfQ42vSng7yQ5T17BbV`
+  (id `25068229388965`), create+seed tx
+  `2C4nkmocBb6eoCLh9k6QXXKUcxaeSZnDN1r25yK7z1FpopwCEy3pKpzKoNTrMUBWzfaepPP3wR1V1ptBwWNJ7KPj`,
+  YES after create **0.8800**. Test swap: 10 mUSDC → YES, price
+  0.8800 → 0.8931, tx
+  `5u3eL7dNFeKPuZFwFrYsEJkWugKTaB2yWQD2SK1KZJKyS54XYZUc3Kmk3pib7oFxiXSFwsU3Q9EtbczRxiRe8oLP`.
+- **I** — PDA `GDYFqE43EoypZToEvGWpm4atcLLqnaCPzqFVcDdhyQWS`
+  (id `134155124881555`), create+seed tx
+  `4gUcAwMYmawfRoBH21nW85TSpoWV7eUtYckQ6EHKR6KbzhNoyh6hjA3Enum5TohXkyL6ZsuuVknnbs58CEwKytiv`,
+  YES after create **0.4500**.
+
+All three creations hit the same websocket-confirm timeout and were
+recovered/verified via HTTP status polling — exactly one create tx per
+market, no duplicates. The operator first claimed another 1,000 mUSDC
+from the pm-AMM faucet (tx
+`61SxNideSEbmYCvoZgCgNffV5QyWoqjJDUKRYbPRWsAccrU5bbMN5JiVirA21FjascQeShyuvKgMUHBGntNaeone`)
+to cover the 600 mUSDC of new seed plus the test swap.
+
 ### Resolve + claim (Phase 2 surface, verified by inspection)
 
 - `client.send.resolveMarket(market, "yes" | "no")` — **authority-only**,

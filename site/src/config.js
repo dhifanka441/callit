@@ -6,11 +6,15 @@
  *
  * CURRENT STATE (2026-12-04): these are Call It's OWN markets, created and
  * seeded by the Call It operator on devnet (see repo README and
- * engine/phase1-results.json + engine/phase2-results.json for the creation
- * transactions). The two SOL markets and the BTC/ETH markets resolve on
- * Dec 8, 2026, 16:00 UTC; the NFP and Canada unemployment markets resolve
- * from the official Dec 4, 2026 prints (BLS / Statistics Canada, 13:30 UTC)
- * and end Dec 4, 2026, 15:00 UTC.
+ * engine/phase1-results.json + engine/phase2-results.json +
+ * engine/phase3-results.json for the creation transactions). The two SOL
+ * markets and the BTC/ETH markets resolve on Dec 8, 2026, 16:00 UTC; the
+ * NFP and Canada unemployment markets resolve from the official Dec 4,
+ * 2026 prints (BLS / Statistics Canada, 13:30 UTC) and end Dec 4, 2026,
+ * 15:00 UTC. Phase 3 added three event markets: the Abu Dhabi F1 finale
+ * (ends Dec 6, 2026, 16:00 UTC), the Dec 9 FOMC decision (ends at the
+ * 19:00 UTC statement) and the November US CPI print (ends at the
+ * Dec 10, 2026, 13:30 UTC release).
  */
 export const CONFIG = {
   rpcUrl: "https://api.devnet.solana.com",
@@ -26,5 +30,8 @@ export const CONFIG = {
     "98cKpwzxw9kqAbaSJNWMSBGQkp6p8VcNJC8avahkTotF", // Will ETH close above $1,700 on Dec 8? — seeded 30% YES
     "3KJwS3n6YsbUr75NQC8A2ACz7zayZBGK9JzZ24DBaSwx", // Will US NFP on Dec 4 show +90,000 or more jobs added? — seeded 55% YES, ends Dec 4 15:00 UTC
     "FsgDsZWJKw3gY1pWUAoq1jbE6FsTuW84KSz3TcVPevpf", // Will Canada's unemployment rate hit 6.8% or higher Dec 4? — seeded 25% YES, ends Dec 4 15:00 UTC
+    "EE8wGiwLNjZzKjSBsEpMSYTV7QthzuYmLWjfJV1FFtXf", // Will Kimi Antonelli win the Abu Dhabi Grand Prix? — seeded 40% YES, ends Dec 6 16:00 UTC
+    "2Dt96jN8eKR3p8RQgoCTygNAaAfQ42vSng7yQ5T17BbV", // Will the Fed raise rates at the Dec 9 FOMC meeting? — seeded 88% YES, ends Dec 9 19:00 UTC
+    "GDYFqE43EoypZToEvGWpm4atcLLqnaCPzqFVcDdhyQWS", // Will US CPI be 3.8% or higher year over year in Nov? — seeded 45% YES, ends Dec 10 13:30 UTC
   ],
 };
