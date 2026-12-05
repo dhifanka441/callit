@@ -119,6 +119,7 @@ async function refreshMarkets(extra = []) {
 
 async function refreshWallet() {
   if (!state.wallet) { state.balances = null; return; }
+  if (!state.markets.size) { try { await refreshMarkets(); } catch { /* keep going — cash balances still load */ } }
   const owner = state.wallet.pubkey;
   const addrs = listedAddresses();
   const ataPks = [getAssociatedTokenAddressSync(MUSDC, owner)];
@@ -152,6 +153,7 @@ function makeClient(walletLike) {
 function setWallet(w) {
   state.wallet = w;
   state.balances = null;
+  walletPanelOpen = false;
   renderHeader();
   refreshWallet().then(() => rerender()).catch(() => {});
 }
@@ -159,6 +161,7 @@ function setWallet(w) {
 function disconnectWallet() {
   state.wallet = null;
   state.balances = null;
+  walletPanelOpen = false;
   renderHeader();
   rerender();
 }
@@ -216,6 +219,28 @@ function toast(msg, link) {
   setTimeout(() => el.classList.add("show"));
   setTimeout(() => { el.classList.remove("show"); setTimeout(() => el.remove(), 400); }, 9000);
 }
+
+// ------------------------------------------------------------ clipboard
+let walletPanelOpen = false;
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch { /* fall through */ }
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand("copy");
+    ta.remove();
+    return ok;
+  } catch { return false; }
+}
+document.addEventListener("click", (e) => {
+  const el = e.target.closest("[data-copy]");
+  if (!el) return;
+  copyText(el.dataset.copy).then((ok) =>
+    toast(ok ? "Copied — the full wallet address is on your clipboard." : "Copy failed — open the wallet panel and long-press the address to copy it manually."));
+});
 
 // ------------------------------------------------------------ chart
 function chartSvg(addr, w = 560, h = 150) {
@@ -276,12 +301,25 @@ function renderHeader() {
     return;
   }
   const b = state.balances;
-  el.innerHTML = `<div class="w-chip" title="${state.wallet.pubkey.toBase58()}">
-      <span class="w-dot"></span>${esc(state.wallet.label)} · ${short(state.wallet.pubkey.toBase58())}
+  const full = state.wallet.pubkey.toBase58();
+  const lowSol = !!(b && b.sol < 0.01);
+  el.innerHTML = `<div class="w-chip" id="w-chip" title="Wallet details — tap for the full address">
+      <span class="w-dot"></span>${esc(state.wallet.label)} · <button class="w-addr" data-copy="${full}" title="Copy full address">${short(full)} ⧉</button>
       ${b ? `<span class="w-bal">${fmtUsd(b.musdc)} test USDC · ${b.sol.toFixed(3)} SOL</span>` : `<span class="w-bal">loading…</span>`}
+    </div>
+    <div class="w-menu ${walletPanelOpen ? "" : "hidden"}" id="w-panel">
+      <div class="w-note">Your wallet address (Solana devnet) — tap it to copy:</div>
+      <button class="w-fulladdr" data-copy="${full}" title="Copy full address">${full}</button>
+      ${state.wallet.kind === "burner" ? `<div class="w-note">Demo wallet: this address is your identity on Call It, and it is stored only in this browser. Open Call It in a different browser and you get a different demo wallet, with its own funds and positions.</div>` : ""}
+      ${lowSol ? `<div class="w-warn"><strong>This wallet holds no devnet SOL to pay transaction fees.</strong> Trades will fail until it gets a small top-up: send about 0.05 devnet SOL to the address above (from any devnet wallet or a devnet faucet), then trade. Your test USDC is separate — a top-up does not touch it.</div>` : ""}
     </div>
     <button class="btn btn-ghost" id="w-faucet">Claim test funds</button>
     <button class="btn btn-ghost" id="w-disc">Disconnect</button>`;
+  $("#w-chip").onclick = (e) => {
+    if (e.target.closest("[data-copy]")) return;
+    walletPanelOpen = !walletPanelOpen;
+    renderHeader();
+  };
   $("#w-disc").onclick = disconnectWallet;
   $("#w-faucet").onclick = async (e) => {
     e.target.disabled = true;
@@ -727,7 +765,7 @@ function renderPredictions() {
     </div>` : "";
   app().innerHTML = `
     <h1 class="page-title">My predictions</h1>
-    <p class="page-sub">Everything wallet <strong>${short(state.wallet.pubkey.toBase58())}</strong> holds across Call It markets, valued at live AMM prices.</p>
+    <p class="page-sub">Everything wallet <button class="addr-inline" data-copy="${state.wallet.pubkey.toBase58()}" title="Copy full address">${short(state.wallet.pubkey.toBase58())} ⧉</button> holds across Call It markets, valued at live AMM prices.</p>
     <div class="stat-strip">
       <div><span>Cash (test USDC)</span><strong>${fmtUsd(b.musdc)}</strong></div>
       <div><span>Positions value now</span><strong>${fmtUsd(totalNow)}</strong></div>
@@ -753,19 +791,20 @@ function localTradeRows() {
 
 async function scanOnchain() {
   const owner = state.wallet.pubkey;
-  const sigs = await conn.getSignaturesForAddress(owner, { limit: 25 });
+  const sigs = await conn.getSignaturesForAddress(owner, { limit: 100 });
   const cache = loadJson("callit.hist-scan.v1", {});
   const rows = [];
-  let scanned = 0;
+  let parsed = 0;
   for (const s of sigs) {
     if (s.err) continue;
-    if (cache[s.signature]) { rows.push(cache[s.signature]); continue; }
-    if (scanned >= 12) break;
-    scanned++;
+    const cached = cache[s.signature];
+    if (cached) { if (!cached.skip) rows.push(cached); continue; }
+    if (parsed >= 40) continue;
+    parsed++;
     const tx = await conn.getTransaction(s.signature, { maxSupportedTransactionVersion: 0, commitment: "confirmed" });
     if (!tx) continue;
     const keys = tx.transaction.message.staticAccountKeys.map((k) => k.toBase58());
-    if (!keys.includes(CONFIG.programId)) continue;
+    if (!keys.includes(CONFIG.programId)) { cache[s.signature] = { skip: 1 }; continue; }
     const deltas = new Map();
     const pre = new Map(), post = new Map();
     for (const b of tx.meta?.preTokenBalances || []) if (b.owner === owner.toBase58()) pre.set(b.mint, (pre.get(b.mint) || 0) + b.uiTokenAmount.uiAmount);
@@ -787,7 +826,7 @@ async function scanOnchain() {
       else if (musdc > 0 && dn < 0) { label = vm.resolved && vm.winner === "no" ? "Claimed winnings" : "Sold NO"; detail = `${fmtNum(-dn)} NO → ${fmtUsd(musdc)}`; }
       break;
     }
-    if (!marketAddr && Math.abs(musdc) < 1e-9) continue;
+    if (!marketAddr && Math.abs(musdc) < 1e-9) { cache[s.signature] = { skip: 1 }; continue; }
     const row = { sig: s.signature, t: (s.blockTime || 0) * 1000, label, detail, market: marketAddr, source: "on-chain" };
     cache[s.signature] = row;
     rows.push(row);
@@ -796,11 +835,20 @@ async function scanOnchain() {
   return rows;
 }
 
-let histScan = { rows: null, busy: false };
+let histScan = { rows: null, busy: false, addr: null };
 function renderHistory() {
   if (!state.wallet) {
     app().innerHTML = `<h1 class="page-title">Transaction history</h1><div class="panel"><p class="panel-note">Connect a wallet to see its history.</p></div>`;
     return;
+  }
+  const waddr = state.wallet.pubkey.toBase58();
+  if (histScan.addr !== waddr) histScan = { rows: null, busy: false, addr: waddr };
+  if (!histScan.rows && !histScan.busy) {
+    histScan.busy = true;
+    scanOnchain()
+      .then((rows) => { histScan.rows = rows; })
+      .catch(() => { histScan.rows = []; })
+      .finally(() => { histScan.busy = false; if ((location.hash || "").startsWith("#/history")) rerender(); });
   }
   const local = localTradeRows();
   const onchain = histScan.rows;
@@ -811,7 +859,7 @@ function renderHistory() {
   const rows = [...merged.values()].sort((a, b) => b.t - a.t);
   app().innerHTML = `
     <h1 class="page-title">Transaction history</h1>
-    <p class="page-sub">Your trades on Call It markets, for wallet <strong>${short(state.wallet.pubkey.toBase58())}</strong>.</p>
+    <p class="page-sub">Your trades on Call It markets, for wallet <button class="addr-inline" data-copy="${state.wallet.pubkey.toBase58()}" title="Copy full address">${short(state.wallet.pubkey.toBase58())} ⧉</button>.</p>
     <div class="panel">
       ${rows.length ? rows.map((r) => `<div class="hist-row">
           <div class="hist-main"><strong>${esc(r.label)}</strong>
@@ -821,10 +869,10 @@ function renderHistory() {
           <span class="src">${esc(r.source)}</span>
           <a href="${solscanTx(r.sig)}" target="_blank" rel="noopener">tx ↗</a>
         </div>`).join("")
-      : `<p class="panel-note">No trades found yet for this wallet.</p>`}
+      : `<p class="panel-note">${histScan.busy ? "Scanning the chain for this wallet's pm-AMM trades…" : "No trades found yet for this wallet."}</p>`}
       <div class="hist-foot">
         <button class="btn btn-ghost" id="h-scan" ${histScan.busy ? "disabled" : ""}>${histScan.busy ? "Scanning chain…" : onchain ? "Re-scan chain" : "Scan chain for more"}</button>
-        <p class="fineprint">How this works, honestly: trades you make in Call It are recorded instantly on this device. The chain scan reconstructs trades from your wallet's recent on-chain transactions (token balance changes in pm-AMM transactions) — it covers the <strong>last 25 signatures</strong> of this wallet and can miss older trades or trades made through other programs. Labels like “Sold” vs “Claimed” are inferred from balance changes and the market's current state.</p>
+        <p class="fineprint">How this works, honestly: trades you make in Call It are recorded instantly on this device. The chain scan reconstructs trades from your wallet's recent on-chain transactions (token balance changes in pm-AMM transactions) — it covers this wallet's <strong>last 100 signatures</strong> and parses up to 40 not-yet-cached transactions per scan, so it can still miss older trades or trades made through other programs. Labels like “Sold” vs “Claimed” are inferred from balance changes and the market's current state.</p>
       </div>
     </div>`;
   const btn = $("#h-scan");

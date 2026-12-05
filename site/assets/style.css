@@ -49,6 +49,14 @@ a { color: var(--deep); }
 .w-item:hover { background: var(--tint); }
 .w-sub { display: block; font-weight: 500; color: var(--muted); font-size: 12.5px; }
 .w-note { padding: 8px 12px; color: var(--muted); font-size: 13px; }
+.w-chip { cursor: pointer; }
+.w-addr { background: none; border: 0; padding: 0; font: inherit; font-weight: 700; color: inherit; cursor: pointer; }
+.w-addr:hover { text-decoration: underline; }
+#w-panel { min-width: 320px; max-width: 92vw; }
+.w-fulladdr { display: block; width: 100%; text-align: left; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px; margin: 4px 0; font: inherit; font-size: 12.5px; font-weight: 600; word-break: break-all; cursor: pointer; user-select: all; }
+.w-warn { margin: 8px 4px 4px; background: var(--warn-bg); border: 1px solid var(--warn-line); color: var(--ink); border-radius: 10px; padding: 10px 12px; font-size: 13px; line-height: 1.55; }
+.addr-inline { background: none; border: 0; padding: 0; font: inherit; font-weight: 700; color: inherit; cursor: pointer; }
+.addr-inline:hover { text-decoration: underline; }
 
 /* ---------- buttons ---------- */
 .btn { font: inherit; font-weight: 700; font-size: 14.5px; border-radius: 12px; border: 1px solid transparent; padding: 10px 16px; cursor: pointer; transition: filter 0.12s, background 0.12s; }
