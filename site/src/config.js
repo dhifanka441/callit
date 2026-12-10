@@ -4,7 +4,10 @@
  * MARKETS: the only markets the home page lists. This is a deliberate
  * allow-list (devnet holds 5,000+ test markets; we show ours only).
  *
- * CURRENT STATE (2026-12-04): these are Call It's OWN markets, created and
+ * CURRENT STATE (2026-12-10): phase 4 added five markets (SOL/BTC Dec 17
+ * closes, gold Dec 18, Man City vs Chelsea and Liverpool vs Leeds Dec 12;
+ * see engine/phase4-results.json). Earlier batches:
+ * (2026-12-04): these are Call It's OWN markets, created and
  * seeded by the Call It operator on devnet (see repo README and
  * engine/phase1-results.json + engine/phase2-results.json +
  * engine/phase3-results.json for the creation transactions). The two SOL
@@ -33,5 +36,10 @@ export const CONFIG = {
     "EE8wGiwLNjZzKjSBsEpMSYTV7QthzuYmLWjfJV1FFtXf", // Will Kimi Antonelli win the Abu Dhabi Grand Prix? — seeded 40% YES, ends Dec 6 16:00 UTC
     "2Dt96jN8eKR3p8RQgoCTygNAaAfQ42vSng7yQ5T17BbV", // Will the Fed raise rates at the Dec 9 FOMC meeting? — seeded 88% YES, ends Dec 9 19:00 UTC
     "GDYFqE43EoypZToEvGWpm4atcLLqnaCPzqFVcDdhyQWS", // Will US CPI be 3.8% or higher year over year in Nov? — seeded 45% YES, ends Dec 10 13:30 UTC
+    "HGqMYLHxsBFZvJ2YdwkrH3wKePMz7rWYxMV4KxG4jF9P", // Will SOL close above $65 on Dec 17? — seeded 40% YES, ends Dec 17 16:00 UTC
+    "E5ZBRBarYoBqeua9zSofEcnaQC4KRi6J4WuVvAN8pZRG", // Will BTC close above $50,000 on Dec 17? — seeded 45% YES, ends Dec 17 16:00 UTC
+    "HpB1jC8phkX8FAqiqwsojuKUtgZxywtN4LvkjnB65gUo", // Will gold close above $3,900 on Dec 18? — seeded 45% YES, ends Dec 18 16:00 UTC
+    "AwrtoLwA23WQTa5ffnu8BstrizvbMsu9VxRjMby3JHYn", // Will Manchester City beat Chelsea on Dec 12? — seeded 60% YES, ends Dec 12 19:30 UTC
+    "5C569u39ccPWPk7Fsnmjc3MnFaMGyv6gdKn4kttAW3mL", // Will Liverpool beat Leeds United on Dec 12? — seeded 55% YES, ends Dec 12 17:00 UTC
   ],
 };

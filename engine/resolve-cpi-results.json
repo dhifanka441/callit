@@ -1,0 +1,20 @@
+{
+  "resolvedAt": "2026-12-10T14:28:44.792Z",
+  "operator": "GwB3uYC2vjqb8WcnUgWHJDkt1BFtofxDmVTEDaz9acaE",
+  "markets": [
+    {
+      "key": "cpi-nov-38",
+      "name": "Will US CPI be 3.8% or higher year over year in Nov?",
+      "marketPda": "GDYFqE43EoypZToEvGWpm4atcLLqnaCPzqFVcDdhyQWS",
+      "marketId": "134155124881555",
+      "source": "BLS Consumer Price Index - November 2026, USDL-26-1764, Dec 10, 2026 (bls.gov/news.release/archives/cpi_12102026.htm)",
+      "officialFigure": "CPI-U all items increased 3.7 percent over the last 12 months before seasonal adjustment (index level 336.040)",
+      "threshold": "3.8%",
+      "winner": "no",
+      "winningSide": 2,
+      "resolveTx": "4nG4uHYia5piADbMskrMsB6dGMc62x5F68F6d58YZNoaz11XM4WZbp3ubinurJD3QpuCYCtkVb6UE6nF1FEnE8aT",
+      "alreadyResolved": false,
+      "verifiedAt": "2026-12-10T14:28:44.792Z"
+    }
+  ]
+}

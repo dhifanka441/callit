@@ -1,0 +1,17 @@
+{
+  "resolvedAt": "2026-12-06T16:31:12.237Z",
+  "operator": "GwB3uYC2vjqb8WcnUgWHJDkt1BFtofxDmVTEDaz9acaE",
+  "market": {
+    "key": "f1-antonelli-abudhabi",
+    "name": "Will Kimi Antonelli win the Abu Dhabi Grand Prix?",
+    "marketPda": "EE8wGiwLNjZzKjSBsEpMSYTV7QthzuYmLWjfJV1FFtXf",
+    "marketId": "154466301014147",
+    "source": "Official Formula 1 race results, Abu Dhabi Grand Prix, Dec 6, 2026 (formula1.com)",
+    "officialFigure": "Winner: Max Verstappen (Red Bull) 1:27:36.635; P2 Oscar Piastri +1.672s; P3 Kimi Antonelli +2.315s",
+    "winner": "no",
+    "winningSide": 2,
+    "resolveTx": "3nkCN48fJB1s7Rd3v4Y92rN67SUgcpzZRXyW7YiNKkMs21e4MTAj5Z8FBCmSbqVqTRRUHTVRhfsEjJ62RyT4J8ko",
+    "alreadyResolved": false,
+    "verifiedAt": "2026-12-06T16:31:12.237Z"
+  }
+}

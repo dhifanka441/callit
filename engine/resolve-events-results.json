@@ -1,0 +1,32 @@
+{
+  "resolvedAt": "2026-12-04T15:31:15.483Z",
+  "operator": "GwB3uYC2vjqb8WcnUgWHJDkt1BFtofxDmVTEDaz9acaE",
+  "markets": [
+    {
+      "key": "nfp-90k",
+      "name": "Will US NFP on Dec 4 show +90,000 or more jobs added?",
+      "marketPda": "3KJwS3n6YsbUr75NQC8A2ACz7zayZBGK9JzZ24DBaSwx",
+      "source": "US BLS, Employment Situation — November 2026 (bls.gov, USDL-26-1747)",
+      "officialFigure": "Nonfarm payroll employment -6,000",
+      "threshold": "+90,000 or more",
+      "winner": "no",
+      "winningSide": 2,
+      "resolveTx": "414sqiNaqtM8TcCRi6Crzy9VjmnNWjcrGW56hfp2S37JJVLpZ72Xcj91Cm3y3YS8WDuYCRCSn7vGvicWAuamebMC",
+      "alreadyResolved": false,
+      "verifiedAt": "2026-12-04T15:31:46.731Z"
+    },
+    {
+      "key": "canada-unemp-68",
+      "name": "Will Canada's unemployment rate hit 6.8% or higher Dec 4?",
+      "marketPda": "FsgDsZWJKw3gY1pWUAoq1jbE6FsTuW84KSz3TcVPevpf",
+      "source": "Statistics Canada, Labour Force Survey — November 2026 (statcan.gc.ca)",
+      "officialFigure": "Unemployment rate 6.4% (from 6.7%)",
+      "threshold": "6.8% or higher",
+      "winner": "no",
+      "winningSide": 2,
+      "resolveTx": "4Cv7325Jbyrhuv5HEsFwGfxXd8wkLbK9Uyph75TyfTmKMHSuphCmR2LPkaKc6V3ChUbjgGBVWDyCMrGAnTMmHVwb",
+      "alreadyResolved": false,
+      "verifiedAt": "2026-12-04T15:32:17.501Z"
+    }
+  ]
+}

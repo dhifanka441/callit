@@ -1,0 +1,72 @@
+{
+  "resolvedAt": "2026-12-08T16:23:04.751Z",
+  "operator": "GwB3uYC2vjqb8WcnUgWHJDkt1BFtofxDmVTEDaz9acaE",
+  "prices": {
+    "source": "CoinGecko market_chart/range, point at 2026-12-08T16:00:00Z (1796745600000), fetched 2026-12-08T16:20Z via custom.coingecko-pro",
+    "spotCrossCheck": {
+      "at": "2026-12-08T16:20:36Z",
+      "solUsd": 58.95,
+      "btcUsd": 46418,
+      "ethUsd": 1414.61
+    },
+    "atClose": {
+      "solUsd": 58.75903107844557,
+      "btcUsd": 46392.849376129205,
+      "ethUsd": 1412.4663449578543
+    }
+  },
+  "markets": [
+    {
+      "key": "sol-above-70",
+      "name": "Will SOL close above $70 on Dec 8?",
+      "marketPda": "F21dLrmCDvVvNHA4v5uq82wAoBzKZqzK6bZoTGNu1L7B",
+      "marketId": "166177390870482",
+      "strike": 70,
+      "closePrice": 58.75903107844557,
+      "winner": "no",
+      "winningSide": 2,
+      "resolveTx": "4LhQ5YE9agD1VYH5J9CeDKLuzxv7g63uEa2aFDPBZF1qHE5SyXxpHwr7kfZyx1fwX2pdQY43HZt5PM2e5TruMctC",
+      "alreadyResolved": false,
+      "verifiedAt": "2026-12-08T16:21:32.347Z"
+    },
+    {
+      "key": "sol-above-60",
+      "name": "Will SOL close above $60 on Dec 8?",
+      "marketPda": "8r8bQfBaARxx3nH5LHyFRrU7pHeqMGU63R2cXtcFjTCi",
+      "marketId": "23249037280256",
+      "strike": 60,
+      "closePrice": 58.75903107844557,
+      "winner": "no",
+      "winningSide": 2,
+      "resolveTx": "tGJR71My9MTrmoNmFVNQiKzkAVcfxL4comSMxdvMDkjUHx7FuNYaEi9N8AycfsMJrwntjzg59tEo7A6dnrptDRT",
+      "alreadyResolved": false,
+      "verifiedAt": "2026-12-08T16:22:03.295Z"
+    },
+    {
+      "key": "btc-above-55000",
+      "name": "Will BTC close above $55,000 on Dec 8?",
+      "marketPda": "5t1nYnhMxAAQAd9Z1eyzXz1E1s3QHamZNS2PydGHaTQL",
+      "marketId": "123233584124321",
+      "strike": 55000,
+      "closePrice": 46392.849376129205,
+      "winner": "no",
+      "winningSide": 2,
+      "resolveTx": "2bbUGHW8rrTREzgELNAFvZqm3Kq3AjV6E2Xa8e64vWgYQcveLceFTAnPPzbX3Kkk7VCXZNYVUSFCNEnfTsBA1xm8",
+      "alreadyResolved": false,
+      "verifiedAt": "2026-12-08T16:22:34.049Z"
+    },
+    {
+      "key": "eth-above-1700",
+      "name": "Will ETH close above $1,700 on Dec 8?",
+      "marketPda": "98cKpwzxw9kqAbaSJNWMSBGQkp6p8VcNJC8avahkTotF",
+      "marketId": "80671763962821",
+      "strike": 1700,
+      "closePrice": 1412.4663449578543,
+      "winner": "no",
+      "winningSide": 2,
+      "resolveTx": "2PUsCwW1mM4pCR6X9MB68YK7HeKHwXKmk3fna2P7roJVfxhhrMckNiWY1kqHDosixPrjHb3W718D1sp54us1gAbr",
+      "alreadyResolved": false,
+      "verifiedAt": "2026-12-08T16:23:04.751Z"
+    }
+  ]
+}
