@@ -123,6 +123,22 @@ main { max-width: 1160px; margin: 0 auto; padding: 26px 20px 10px; min-height: 6
 .feat-side .card-actions .btn-yes { background: var(--yes); }
 .feat-side .card-actions .btn-no { background: var(--no); }
 
+/* ---------- active / resolved sections ---------- */
+.section-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.section-head .section-title { margin-bottom: 2px; display: flex; align-items: center; gap: 10px; }
+.live-dot { width: 10px; height: 10px; border-radius: 50%; background: #3ecf7a; box-shadow: 0 0 0 4px var(--yes-tint); flex: none; }
+.section-count { font-size: 13px; font-weight: 700; color: var(--deep); background: var(--tint); padding: 4px 11px; border-radius: 999px; }
+.section-sub { color: var(--muted); font-size: 14.5px; margin: 0 0 16px; }
+.section-head-done { margin-top: 44px; padding-top: 26px; border-top: 1px solid var(--line); }
+.section-head-done .section-title { color: var(--muted); }
+.grid-after-feat { margin-top: 16px; }
+.empty-note { background: var(--card); border: 1px dashed var(--line); border-radius: var(--radius); padding: 28px; text-align: center; color: var(--muted); }
+.card-done { background: #fbfbf7; box-shadow: none; }
+.card-done .card-q { color: var(--muted); }
+.outcome { font-size: 13px; font-weight: 800; padding: 6px 12px; border-radius: 999px; white-space: nowrap; flex: none; }
+.outcome-yes { background: var(--yes-tint); color: var(--yes); }
+.outcome-no { background: var(--no-tint); color: var(--no); }
+
 /* ---------- how ---------- */
 .how { margin-top: 12px; }
 .how-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }

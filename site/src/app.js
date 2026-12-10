@@ -338,17 +338,31 @@ function renderHeader() {
 // ------------------------------------------------------------ home view
 function marketCard(vm) {
   const mine = createdLocal().includes(vm.address);
+  if (vm.resolved) {
+    const won = (vm.winner || "").toUpperCase();
+    return `<article class="card card-done" data-open="${vm.address}">
+    <div class="card-top">
+      <h3 class="card-q">${esc(vm.name)}</h3>
+      <span class="outcome outcome-${vm.winner === "yes" ? "yes" : "no"}">${won} won</span>
+    </div>
+    <div class="card-meta"><span>Pool ${fmtUsd(vm.pool, 0)}</span><span>Ended ${endsAt(vm.endsMs)}</span>${mine ? `<span class="mine">created by you</span>` : ""}</div>
+    <div class="card-actions">
+      <button class="btn btn-ghost" data-open="${vm.address}">View result →</button>
+    </div>
+  </article>`;
+  }
+  const awaiting = vm.expired;
   return `<article class="card" data-open="${vm.address}">
     <div class="card-top">
       <h3 class="card-q">${esc(vm.name)}</h3>
       <div class="card-price"><span class="big-pct" data-bind="price-${vm.address}">${fmtPct(vm.price)}</span><span class="chance">chance</span></div>
     </div>
     <div class="card-spark">${sparkSvg(vm.address)}</div>
-    <div class="card-meta"><span>Pool ${fmtUsd(vm.pool, 0)}</span><span>${vm.resolved ? "Resolved" : timeLeft(vm.secondsLeft)}</span>${mine ? `<span class="mine">created by you</span>` : ""}</div>
-    <div class="card-actions">
+    <div class="card-meta"><span>Pool ${fmtUsd(vm.pool, 0)}</span><span>${awaiting ? "Ended — awaiting resolution" : timeLeft(vm.secondsLeft)}</span>${mine ? `<span class="mine">created by you</span>` : ""}</div>
+    ${awaiting ? `<div class="card-actions"><button class="btn btn-ghost" data-open="${vm.address}">Open market →</button></div>` : `<div class="card-actions">
       <button class="btn btn-yes" data-open="${vm.address}" data-side="yes">Buy YES ${fmtPct(vm.price)}</button>
       <button class="btn btn-no" data-open="${vm.address}" data-side="no">Buy NO ${fmtPct(1 - vm.price)}</button>
-    </div>
+    </div>`}
   </article>`;
 }
 
@@ -377,18 +391,31 @@ function featuredCard(vm) {
 
 function renderHome() {
   const vms = listedAddresses().map((a) => state.markets.get(a)).filter(Boolean);
-  const sorted = [...vms].sort((x, y) => y.pool - x.pool);
-  const feat = sorted[0];
-  const rest = sorted.slice(1);
+  const loading = !vms.length;
+  const active = vms.filter((v) => !v.resolved).sort((x, y) => x.endsMs - y.endsMs);
+  const resolved = vms.filter((v) => v.resolved).sort((x, y) => y.endsMs - x.endsMs);
+  const feat = [...active].sort((x, y) => y.pool - x.pool)[0];
+  const rest = active.filter((v) => v !== feat);
   app().innerHTML = `
     <div class="disclosure">
       <strong>Devnet demo.</strong> Every fund here is a test fund with no real value.
       Markets are <strong>resolved manually by their creator</strong> — the pm-AMM has no oracle, and Call It says so on every market.
       ${CONFIG.standins ? `<br><span class="standin">Showing live devnet markets from the pm-AMM testnet community while Call It's own launch markets are being created.</span>` : ""}
     </div>
-    ${feat ? featuredCard(feat) : `<div class="loading">Loading live markets from Solana devnet…</div>`}
-    <h2 class="section-title">All markets</h2>
-    <div class="grid">${rest.map(marketCard).join("") || `<div class="loading">Loading…</div>`}</div>
+    <div class="section-head">
+      <h2 class="section-title"><span class="live-dot"></span>Active markets</h2>
+      ${loading ? "" : `<span class="section-count">${active.length} open</span>`}
+    </div>
+    <p class="section-sub">Still trading — pick a side before the end time.</p>
+    ${loading ? `<div class="loading">Loading live markets from Solana devnet…</div>` : feat ? featuredCard(feat) : `<div class="empty-note">No active markets right now.</div>`}
+    ${rest.length ? `<div class="grid grid-after-feat">${rest.map(marketCard).join("")}</div>` : ""}
+    ${resolved.length ? `
+    <div class="section-head section-head-done">
+      <h2 class="section-title">Resolved markets</h2>
+      <span class="section-count">${resolved.length} finished</span>
+    </div>
+    <p class="section-sub">Already decided — winners can claim $1 per winning share on the market page.</p>
+    <div class="grid">${resolved.map(marketCard).join("")}</div>` : ""}
     <section class="how">
       <h2 class="section-title">How Call It works</h2>
       <div class="how-grid">
